@@ -1,45 +1,47 @@
-# fly.io config for strava-mcp.
-# Set APP_NAME and PUBLIC_BASE_URL to match your fly app before `fly deploy`.
+# fly.toml app configuration file generated for strava-mcp-shy-bird-248 on 2026-05-22T05:51:03Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
 
-app = "strava-mcp"
-primary_region = "iad"
-kill_signal = "SIGINT"
-kill_timeout = "30s"
+app = 'strava-mcp-shy-bird-248'
+primary_region = 'iad'
+kill_signal = 'SIGINT'
+kill_timeout = '30s'
 
 [build]
-  dockerfile = "Dockerfile"
+  dockerfile = 'Dockerfile'
 
 [env]
-  PORT = "8080"
-  DB_PATH = "/data/strava.db"
-  # PUBLIC_BASE_URL is set via `fly secrets` (not committed).
+  DB_PATH = '/data/strava.db'
+  PORT = '8080'
 
 [[mounts]]
-  source = "strava_data"
-  destination = "/data"
+  source = 'strava_data'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = "stop"
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
-  processes = ["app"]
+  processes = ['app']
 
   [http_service.concurrency]
-    type = "requests"
-    soft_limit = 50
+    type = 'requests'
     hard_limit = 100
+    soft_limit = 50
 
   [[http_service.checks]]
-    grace_period = "10s"
-    interval = "30s"
-    method = "GET"
-    timeout = "5s"
-    path = "/healthz"
+    interval = '30s'
+    timeout = '5s'
+    grace_period = '10s'
+    method = 'GET'
+    path = '/healthz'
 
 [[vm]]
-  size = "shared-cpu-1x"
-  memory = "256mb"
-  cpu_kind = "shared"
+  size = 'shared-cpu-1x'
+  memory = '256mb'
+  cpu_kind = 'shared'
   cpus = 1
+  memory_mb = 256
